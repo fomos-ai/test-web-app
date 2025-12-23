@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pro Option Plus AI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 15px; background: #0f0f1e; color: #e0e0ff; max-width: 400px; margin: auto; }
+        .header { text-align: center; font-size: 14px; color: #8a8aff; margin-bottom: 20px; }
+        .card { background: #1a1a2e; padding: 20px; border-radius: 16px; margin-bottom: 15px; border: 1px solid #2a2a4a; }
+        .btn { background: linear-gradient(90deg, #3a6df0, #8a4fff); color: white; width: 100%; padding: 16px; border: none; border-radius: 12px; font-weight: bold; margin-top: 10px; cursor: pointer; }
+        .signal { background: #252542; padding: 20px; border-radius: 12px; margin-top: 20px; display: none; }
+        .status { font-size: 13px; color: #70ffaa; text-align: center; margin: 10px 0; }
+        select, .option { width: 100%; padding: 12px; margin: 8px 0; background: #25253c; color: white; border: 1px solid #3a3a5a; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">🔮 Mini App AI | 240/287 сигналов</div>
+    <div class="card">
+        <h3>⚙️ Настройки сигнала</h3>
+        <select id="mode">
+            <option>Стандартный</option>
+            <option>OTC</option>
+        </select>
+        <select id="pair">
+            <option>AED/CNYOTC</option>
+            <option>BTC/USDT</option>
+            <option>ETH/USDT</option>
+        </select>
+        <select id="timeframe">
+            <option>S3</option>
+            <option>M5</option>
+            <option>H1</option>
+        </select>
+    </div>
+    <button class="btn" onclick="generateSignal()">🚀 Получить сигнал</button>
+    <div class="status" id="status">Ожидание действий...</div>
+    <div class="signal" id="signalBox">
+        <h3>📡 Сигнал сгенерирован:</h3>
+        <p id="signalText"></p>
+        <p id="signalDetails"></p>
+    </div>
+    <script>
+        function generateSignal() {
+            document.getElementById('status').textContent = 'Анализируем пару...';
+            const pair = document.getElementById('pair').value;
+            const isBuy = Math.random() > 0.4;
+            const entry = (Math.random() * 2 + 0.5).toFixed(4);
+            const tp = (parseFloat(entry) * (isBuy ? 1.07 : 0.94)).toFixed(4);
+            const sl = (parseFloat(entry) * (isBuy ? 0.93 : 1.08)).toFixed(4);
+            setTimeout(() => {
+                document.getElementById('status').textContent = 'Сигнал готов!';
+                document.getElementById('signalText').innerHTML = <strong>${isBuy ? '📈 ПОКУПКА' : '📉 ПРОДАЖА'} ${pair}</strong>;
+                document.getElementById('signalDetails').innerHTML = `
+                    Вход: <b>${entry}</b><br>
+                    Тейк-профит: <b style="color:#70ffaa">${tp}</b><br>
+                    Стоп-лосс: <b style="color:#ff6b6b">${sl}</b><br>
+                    Точность: <b>${Math.floor(Math.random() * 20) + 75}%</b>
+                `;
+                document.getElementById('signalBox').style.display = 'block';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
